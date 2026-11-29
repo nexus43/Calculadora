@@ -8,362 +8,236 @@
 
 <style>
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  background: #090d14;
-  color: #f1f5ff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-header {
-  height: 65px;
-  background: #101722;
-  border-bottom: 1px solid #253044;
-  display: flex;
-  align-items: center;
-  padding: 0 25px;
-  font-size: 21px;
-  font-weight: bold;
+.calculadora {
+    width: 320px;
+    padding: 15px;
 }
 
-header span {
-  color: #3984ff;
+.tela {
+    width: 100%;
+    height: 90px;
+    border: none;
+    outline: none;
+    text-align: right;
+    font-size: 38px;
+    padding: 15px 5px;
+    color: #222;
+    background: transparent;
 }
 
-main {
-  max-width: 1100px;
-  margin: 50px auto;
-  padding: 20px;
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 35px;
-}
-
-h1 {
-  font-size: 29px;
-  margin-bottom: 10px;
-}
-
-.description {
-  color: #8998ad;
-  margin-bottom: 30px;
-  font-size: 14px;
-}
-
-.card {
-  background: #111925;
-  border: 1px solid #253044;
-  border-radius: 10px;
-  padding: 25px;
-}
-
-.calculator {
-  width: 100%;
-}
-
-.display {
-  background: #080e18;
-  border: 1px solid #253044;
-  border-radius: 8px;
-  padding: 20px;
-  min-height: 105px;
-  margin-bottom: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  overflow: hidden;
-}
-
-#expression {
-  color: #8998ad;
-  font-size: 14px;
-  min-height: 20px;
-}
-
-#result {
-  font-size: 35px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-
-.keys {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-top: 15px;
 }
 
 button {
-  height: 62px;
-  border: 1px solid #28364c;
-  border-radius: 7px;
-  background: #192333;
-  color: white;
-  font-size: 19px;
-  cursor: pointer;
-  transition: .15s;
+    height: 65px;
+    border: none;
+    border-radius: 5px;
+    background: #f1f1f1;
+    color: #222;
+    font-size: 21px;
+    cursor: pointer;
 }
 
 button:hover {
-  background: #263a59;
+    background: #e4e4e4;
 }
 
 button:active {
-  transform: scale(.96);
+    background: #d5d5d5;
 }
 
-.operator {
-  background: #1b3152;
-  color: #80adff;
+.operador {
+    background: #e9efff;
+    color: #245bc5;
 }
 
-.clear {
-  background: #45242b;
-  color: #ff9da7;
+.limpar {
+    background: #ffecec;
+    color: #d33;
 }
 
-.equal {
-  background: #3984ff;
-  border-color: #3984ff;
+.igual {
+    background: #2868d7;
+    color: white;
+}
+
+.igual:hover {
+    background: #1d55b5;
 }
 
 .zero {
-  grid-column: span 2;
-}
-
-.info h3 {
-  margin-bottom: 15px;
-}
-
-.info p {
-  color: #8998ad;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.info-item {
-  padding: 13px 0;
-  border-bottom: 1px solid #253044;
-  font-size: 13px;
-}
-
-.info-item span {
-  color: #8998ad;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8998ad;
-  font-size: 12px;
-}
-
-@media(max-width: 750px) {
-  main {
-    grid-template-columns: 1fr;
-    margin: 20px auto;
-  }
+    grid-column: span 2;
 }
 </style>
 </head>
 
 <body>
 
-<header>NEXUS<span> PC</span></header>
+<div class="calculadora">
 
-<main>
+<input
+    type="text"
+    class="tela"
+    id="tela"
+    value="0"
+    readonly
+>
 
-<section>
-  <h1>Calculadora</h1>
+<div class="botoes">
 
-  <div class="card calculator">
+<button class="limpar" onclick="limpar()">AC</button>
+<button onclick="apagar()">⌫</button>
+<button class="operador" onclick="porcentagem()">%</button>
+<button class="operador" onclick="operar('/')">÷</button>
 
-    <div class="display">
-      <div id="expression"></div>
-      <div id="result">0</div>
-    </div>
+<button onclick="numero('7')">7</button>
+<button onclick="numero('8')">8</button>
+<button onclick="numero('9')">9</button>
+<button class="operador" onclick="operar('*')">×</button>
 
-    <div class="keys">
-      <button class="clear" onclick="limpar()">AC</button>
-      <button onclick="apagar()">⌫</button>
-      <button class="operator" onclick="porcentagem()">%</button>
-      <button class="operator" onclick="operador('/')">÷</button>
+<button onclick="numero('4')">4</button>
+<button onclick="numero('5')">5</button>
+<button onclick="numero('6')">6</button>
+<button class="operador" onclick="operar('-')">−</button>
 
-      <button onclick="numero('7')">7</button>
-      <button onclick="numero('8')">8</button>
-      <button onclick="numero('9')">9</button>
-      <button class="operator" onclick="operador('*')">×</button>
+<button onclick="numero('1')">1</button>
+<button onclick="numero('2')">2</button>
+<button onclick="numero('3')">3</button>
+<button class="operador" onclick="operar('+')">+</button>
 
-      <button onclick="numero('4')">4</button>
-      <button onclick="numero('5')">5</button>
-      <button onclick="numero('6')">6</button>
-      <button class="operator" onclick="operador('-')">−</button>
+<button class="zero" onclick="numero('0')">0</button>
+<button onclick="decimal()">.</button>
+<button class="igual" onclick="calcular()">=</button>
 
-      <button onclick="numero('1')">1</button>
-      <button onclick="numero('2')">2</button>
-      <button onclick="numero('3')">3</button>
-      <button class="operator" onclick="operador('+')">+</button>
-
-      <button onclick="numero('0')" class="zero">0</button>
-      <button onclick="decimal()">.</button>
-      <button class="equal" onclick="calcular()">=</button>
-    </div>
-
-  </div>
-</section>
-
-  <div class="info-item">
-    Operações: <span>Matemáticas</span>
-  </div>
-
-  <p style="margin-top:20px">
-    Esta calculadora executa os cálculos diretamente
-    no navegador do dispositivo.
-  </p>
-</aside>
-
-</main>
-
-<footer>Nexus PC © 2026</footer>
+</div>
+</div>
 
 <script>
+const tela = document.getElementById("tela");
+
 let atual = "0";
 let anterior = null;
-let operacao = null;
-let novoNumero = false;
-
-const resultado = document.getElementById("result");
-const expressao = document.getElementById("expression");
-const status = document.getElementById("status");
+let operador = null;
+let novo = false;
 
 function atualizar() {
-  resultado.textContent = atual;
-
-  expressao.textContent =
-    anterior !== null && operacao
-    ? anterior + " " + simbolo(operacao)
-    : "";
-}
-
-function simbolo(op) {
-  return {
-    "+":"+",
-    "-":"−",
-    "*":"×",
-    "/":"÷"
-  }[op];
+    tela.value = atual;
 }
 
 function numero(n) {
-  if (atual.length >= 15 && !novoNumero) return;
+    if (novo || atual === "0" || atual === "Erro") {
+        atual = n;
+        novo = false;
+    } else if (atual.length < 15) {
+        atual += n;
+    }
 
-  if (novoNumero || atual === "0") {
-    atual = n;
-    novoNumero = false;
-  } else {
-    atual += n;
-  }
-
-  atualizar();
+    atualizar();
 }
 
 function decimal() {
-  if (novoNumero) {
-    atual = "0.";
-    novoNumero = false;
-  } else if (!atual.includes(".")) {
-    atual += ".";
-  }
+    if (novo || atual === "Erro") {
+        atual = "0.";
+        novo = false;
+    } else if (!atual.includes(".")) {
+        atual += ".";
+    }
 
-  atualizar();
+    atualizar();
 }
 
-function operador(op) {
-  if (operacao && !novoNumero) calcular();
+function operar(op) {
+    if (atual === "Erro") limpar();
 
-  anterior = Number(atual);
-  operacao = op;
-  novoNumero = true;
-  atualizar();
+    if (operador && !novo) calcular();
+
+    anterior = Number(atual);
+    operador = op;
+    novo = true;
 }
 
 function calcular() {
-  if (anterior === null || !operacao || novoNumero) return;
+    if (operador === null || anterior === null || novo) return;
 
-  const a = anterior;
-  const b = Number(atual);
-  let valor;
+    let b = Number(atual);
+    let resultado;
 
-  if (operacao === "+") valor = a + b;
-  if (operacao === "-") valor = a - b;
-  if (operacao === "*") valor = a * b;
-
-  if (operacao === "/") {
-    if (b === 0) {
-      atual = "Erro: divisão por zero";
-      anterior = null;
-      operacao = null;
-      novoNumero = true;
-      atualizar();
-      status.textContent = "Erro";
-      return;
+    switch (operador) {
+        case "+":
+            resultado = anterior + b;
+            break;
+        case "-":
+            resultado = anterior - b;
+            break;
+        case "*":
+            resultado = anterior * b;
+            break;
+        case "/":
+            resultado = b === 0 ? "Erro" : anterior / b;
+            break;
     }
 
-    valor = a / b;
-  }
+    atual = typeof resultado === "number"
+        ? String(Number(resultado.toPrecision(12)))
+        : resultado;
 
-  expressao.textContent =
-    a + " " + simbolo(operacao) + " " + b + " =";
+    anterior = null;
+    operador = null;
+    novo = true;
 
-  atual = String(Number(valor.toPrecision(12)));
-  anterior = null;
-  operacao = null;
-  novoNumero = true;
-
-  resultado.textContent = atual;
-  status.textContent = "Cálculo concluído";
-}
-
-function porcentagem() {
-  atual = String(Number(atual) / 100);
-  atualizar();
-}
-
-function apagar() {
-  if (novoNumero) return;
-
-  atual = atual.length > 1
-    ? atual.slice(0, -1)
-    : "0";
-
-  atualizar();
+    atualizar();
 }
 
 function limpar() {
-  atual = "0";
-  anterior = null;
-  operacao = null;
-  novoNumero = false;
+    atual = "0";
+    anterior = null;
+    operador = null;
+    novo = false;
+    atualizar();
+}
 
-  status.textContent = "Pronto";
-  atualizar();
+function apagar() {
+    if (novo || atual === "Erro") return;
+
+    atual = atual.length > 1
+        ? atual.slice(0, -1)
+        : "0";
+
+    atualizar();
+}
+
+function porcentagem() {
+    if (atual !== "Erro") {
+        atual = String(Number(atual) / 100);
+        atualizar();
+    }
 }
 
 document.addEventListener("keydown", e => {
-  if (e.key >= "0" && e.key <= "9") numero(e.key);
-  if (e.key === ".") decimal();
-  if (e.key === "Enter" || e.key === "=") calcular();
-  if (e.key === "Escape") limpar();
-  if (e.key === "Backspace") apagar();
-
-  if (["+", "-", "*", "/"].includes(e.key)) {
-    operador(e.key);
-  }
+    if (e.key >= "0" && e.key <= "9") numero(e.key);
+    if (e.key === ".") decimal();
+    if (e.key === "Enter") calcular();
+    if (e.key === "Escape") limpar();
+    if (e.key === "Backspace") apagar();
+    if (["+", "-", "*", "/"].includes(e.key)) operar(e.key);
 });
 </script>
 
