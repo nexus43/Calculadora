@@ -3,585 +3,382 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nexus PC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus PC - Calculadora</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-:root{
---bg:#090d14;
---panel:#111925;
---border:#202d40;
---blue:#3984ff;
---text:#edf3ff;
---muted:#8998ad;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-body{
-background:var(--bg);
-color:var(--text);
-font-family:Arial,sans-serif;
-min-height:100vh;
+body {
+  background: #090d14;
+  color: #f1f5ff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
-header{
-height:65px;
-border-bottom:1px solid var(--border);
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 5%;
-background:#0c121c;
+header {
+  height: 65px;
+  background: #101722;
+  border-bottom: 1px solid #253044;
+  display: flex;
+  align-items: center;
+  padding: 0 25px;
+  font-size: 21px;
+  font-weight: bold;
 }
 
-.logo{
-font-size:22px;
-font-weight:bold;
+header span {
+  color: #3984ff;
 }
 
-.logo span{color:var(--blue)}
-
-.status{
-color:#53d69b;
-font-size:12px;
+main {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 35px;
 }
 
-.layout{
-display:flex;
-min-height:calc(100vh - 65px);
+h1 {
+  font-size: 29px;
+  margin-bottom: 10px;
 }
 
-aside{
-width:225px;
-padding:25px 15px;
-border-right:1px solid var(--border);
-background:#0d131e;
+.description {
+  color: #8998ad;
+  margin-bottom: 30px;
+  font-size: 14px;
 }
 
-aside h4{
-font-size:11px;
-color:var(--muted);
-margin:10px 10px 18px;
+.card {
+  background: #111925;
+  border: 1px solid #253044;
+  border-radius: 10px;
+  padding: 25px;
 }
 
-.menu{
-display:block;
-padding:13px;
-margin-bottom:5px;
-border-radius:6px;
-color:var(--muted);
-font-size:14px;
-cursor:pointer;
+.calculator {
+  width: 100%;
 }
 
-.menu:hover,.menu.active{
-background:#192b47;
-color:white;
+.display {
+  background: #080e18;
+  border: 1px solid #253044;
+  border-radius: 8px;
+  padding: 20px;
+  min-height: 105px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
 }
 
-main{
-flex:1;
-padding:35px;
-min-width:0;
+#expression {
+  color: #8998ad;
+  font-size: 14px;
+  min-height: 20px;
 }
 
-.heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px;
-margin-bottom:30px;
+#result {
+  font-size: 35px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
 }
 
-.heading p{
-color:var(--muted);
-font-size:13px;
-margin-top:7px;
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
 }
 
-button{
-background:var(--blue);
-border:0;
-padding:12px 17px;
-border-radius:6px;
-color:white;
-font-weight:bold;
-cursor:pointer;
+button {
+  height: 62px;
+  border: 1px solid #28364c;
+  border-radius: 7px;
+  background: #192333;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  transition: .15s;
 }
 
-button:hover{filter:brightness(1.15)}
-button:disabled{opacity:.5;cursor:wait}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:16px;
+button:hover {
+  background: #263a59;
 }
 
-.card{
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:9px;
-padding:22px;
-min-width:0;
+button:active {
+  transform: scale(.96);
 }
 
-.card small{
-color:var(--muted);
-font-size:12px;
+.operator {
+  background: #1b3152;
+  color: #80adff;
 }
 
-.card h2{
-font-size:23px;
-margin:12px 0 6px;
-overflow-wrap:anywhere;
+.clear {
+  background: #45242b;
+  color: #ff9da7;
 }
 
-.card p{
-color:var(--muted);
-font-size:12px;
+.equal {
+  background: #3984ff;
+  border-color: #3984ff;
 }
 
-.icon{
-font-size:20px;
-margin-bottom:15px;
+.zero {
+  grid-column: span 2;
 }
 
-.section{
-margin-top:28px;
+.info h3 {
+  margin-bottom: 15px;
 }
 
-.section h3{
-font-size:17px;
-margin-bottom:15px;
+.info p {
+  color: #8998ad;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-.info{
-display:flex;
-justify-content:space-between;
-gap:15px;
-padding:15px 0;
-border-bottom:1px solid var(--border);
-font-size:13px;
+.info-item {
+  padding: 13px 0;
+  border-bottom: 1px solid #253044;
+  font-size: 13px;
 }
 
-.info span:first-child{color:var(--muted)}
-.info span:last-child{text-align:right;overflow-wrap:anywhere}
-
-.progress{
-height:7px;
-background:#263247;
-border-radius:10px;
-margin-top:14px;
-overflow:hidden;
+.info-item span {
+  color: #8998ad;
 }
 
-.progress div{
-height:100%;
-background:var(--blue);
-width:0%;
-transition:width .3s;
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8998ad;
+  font-size: 12px;
 }
 
-.result{
-margin-top:15px;
-padding:15px;
-background:#0b1422;
-border:1px solid var(--border);
-border-radius:7px;
-color:#a9c9ff;
-font-size:13px;
-}
-
-.hidden{display:none}
-
-footer{
-color:var(--muted);
-font-size:11px;
-margin-top:35px;
-}
-
-@media(max-width:850px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-aside{width:175px}
-}
-
-@media(max-width:600px){
-.layout{display:block}
-aside{
-width:100%;
-display:flex;
-overflow-x:auto;
-padding:10px;
-border-right:0;
-}
-aside h4{display:none}
-.menu{white-space:nowrap}
-main{padding:20px 15px}
-.grid{grid-template-columns:1fr}
-.heading h1{font-size:24px}
+@media(max-width: 750px) {
+  main {
+    grid-template-columns: 1fr;
+    margin: 20px auto;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<div class="logo">NEXUS<span> PC</span></div>
-<div class="status">● SISTEMA ONLINE</div>
-</header>
-
-<div class="layout">
-
-<aside>
-<h4>COMPUTADOR</h4>
-<div class="menu active" data-page="inicio">Visão geral</div>
-<div class="menu" data-page="hardware">Hardware</div>
-<div class="menu" data-page="desempenho">Desempenho</div>
-<div class="menu" data-page="sistema">Sistema</div>
-</aside>
+<header>NEXUS<span> PC</span></header>
 
 <main>
 
-<div id="inicio">
+<section>
+  <h1>Calculadora</h1>
+  <p class="description">
+    Aplicativo funcional do sistema Nexus.
+  </p>
 
-<div class="heading">
-<div>
-<h1>Meu computador</h1>
-<p>Informações reais do dispositivo conectado.</p>
-</div>
-<button onclick="detectar()">Atualizar hardware</button>
-</div>
+  <div class="card calculator">
 
+    <div class="display">
+      <div id="expression"></div>
+      <div id="result">0</div>
+    </div>
 
-<div class="card">
-  <h2>CPU — Nexus PC</h2>
-  <p>Processador real do dispositivo</p>
+    <div class="keys">
+      <button class="clear" onclick="limpar()">AC</button>
+      <button onclick="apagar()">⌫</button>
+      <button class="operator" onclick="porcentagem()">%</button>
+      <button class="operator" onclick="operador('/')">÷</button>
 
-  <button onclick="iniciarCPU()">
-    Executar processador
-  </button>
+      <button onclick="numero('7')">7</button>
+      <button onclick="numero('8')">8</button>
+      <button onclick="numero('9')">9</button>
+      <button class="operator" onclick="operador('*')">×</button>
 
-  <div id="resultadoCPU">
-    CPU aguardando tarefas.
+      <button onclick="numero('4')">4</button>
+      <button onclick="numero('5')">5</button>
+      <button onclick="numero('6')">6</button>
+      <button class="operator" onclick="operador('-')">−</button>
+
+      <button onclick="numero('1')">1</button>
+      <button onclick="numero('2')">2</button>
+      <button onclick="numero('3')">3</button>
+      <button class="operator" onclick="operador('+')">+</button>
+
+      <button onclick="numero('0')" class="zero">0</button>
+      <button onclick="decimal()">.</button>
+      <button class="equal" onclick="calcular()">=</button>
+    </div>
+
   </div>
-</div>
+</section>
 
-  
-<div class="grid">
+<aside class="card info">
+  <h3>Informações</h3>
 
-<div class="card">
-<div class="icon">CPU</div>
-<small>PROCESSADORES LÓGICOS</small>
-<h2 id="cpu">--</h2>
-<p>Núcleos lógicos informados pelo navegador</p>
-</div>
+  <div class="info-item">
+    Aplicativo: <span>Calculadora Nexus</span>
+  </div>
 
-<div class="card">
-<div class="icon">RAM</div>
-<small>MEMÓRIA DO DISPOSITIVO</small>
-<h2 id="ram">--</h2>
-<p id="ramdesc">Estimativa do navegador</p>
-</div>
+  <div class="info-item">
+    Estado: <span id="status">Pronto</span>
+  </div>
 
-<div class="card">
-<div class="icon">GPU</div>
-<small>PLACA GRÁFICA</small>
-<h2 id="gpu">--</h2>
-<p>Informações disponíveis via WebGL</p>
-</div>
+  <div class="info-item">
+    Operações: <span>Matemáticas</span>
+  </div>
 
-<div class="card">
-<div class="icon">SSD</div>
-<small>ARMAZENAMENTO DO SITE</small>
-<h2 id="storage">--</h2>
-<p>Espaço de armazenamento estimado</p>
-</div>
-
-<div class="card">
-<div class="icon">WEB</div>
-<small>NAVEGADOR</small>
-<h2 id="browser">--</h2>
-<p id="platform">Plataforma</p>
-</div>
-
-<div class="card">
-<div class="icon">NET</div>
-<small>CONEXÃO</small>
-<h2 id="network">--</h2>
-<p>Tipo informado pelo navegador</p>
-</div>
-
-</div>
-
-<div class="section card">
-<h3>Identificação do sistema</h3>
-<div class="info">
-<span>Resolução da tela</span>
-<span id="screen">--</span>
-</div>
-<div class="info">
-<span>Arquitetura disponível</span>
-<span id="architecture">Não informada</span>
-</div>
-<div class="info">
-<span>Estado da conexão</span>
-<span id="connection">--</span>
-</div>
-</div>
-
-</div>
-
-<div id="hardware" class="hidden">
-<h1>Hardware</h1>
-<p style="color:var(--muted);margin:10px 0 25px">
-Detalhes dos componentes detectáveis.
-</p>
-
-<div class="card">
-<div class="info"><span>CPU</span><span id="hcpu">--</span></div>
-<div class="info"><span>Memória estimada</span><span id="hram">--</span></div>
-<div class="info"><span>GPU</span><span id="hgpu">--</span></div>
-<div class="info"><span>WebGL</span><span id="webgl">--</span></div>
-<div class="info"><span>Armazenamento do site</span><span id="hstorage">--</span></div>
-</div>
-</div>
-
-<div id="desempenho" class="hidden">
-<h1>Desempenho</h1>
-<p style="color:var(--muted);margin:10px 0 25px">
-Execute um pequeno teste de processamento real.
-</p>
-
-<div class="card">
-<h3>Teste de CPU</h3>
-<p style="color:var(--muted);margin:10px 0">
-Executa cálculos matemáticos no seu navegador.
-</p>
-<button id="testButton" onclick="testeCPU()">Executar teste</button>
-<div class="progress"><div id="progress"></div></div>
-<div id="testResult" class="result">
-Aguardando teste.
-</div>
-</div>
-
-<div class="card section">
-<h3>Memória do navegador</h3>
-<p id="memoryDetails">
-Informações detalhadas não disponíveis neste navegador.
-</p>
-</div>
-</div>
-
-<div id="sistema" class="hidden">
-<h1>Sistema Nexus</h1>
-<p style="color:var(--muted);margin:10px 0 25px">
-Configurações do ambiente virtual.
-</p>
-
-<div class="card">
-<h3>Informações</h3>
-<div class="info"><span>Nome</span><span>Nexus PC</span></div>
-<div class="info"><span>Versão</span><span>1.0</span></div>
-<div class="info"><span>Execução</span><span>Navegador local</span></div>
-<div class="info"><span>Hardware</span><span>Dispositivo real</span></div>
-</div>
-</div>
-
-<footer>
-Nexus PC © 2026 — Monitoramento sujeito às permissões do navegador.
-</footer>
+  <p style="margin-top:20px">
+    Esta calculadora executa os cálculos diretamente
+    no navegador do dispositivo.
+  </p>
+</aside>
 
 </main>
-</div>
+
+<footer>Nexus PC © 2026</footer>
 
 <script>
-let dados = {};
+let atual = "0";
+let anterior = null;
+let operacao = null;
+let novoNumero = false;
 
-function obterGPU(){
-try{
-const canvas = document.createElement("canvas");
-const gl = canvas.getContext("webgl") ||
-canvas.getContext("experimental-webgl");
+const resultado = document.getElementById("result");
+const expressao = document.getElementById("expression");
+const status = document.getElementById("status");
 
-if(!gl) return "Não disponível";
+function atualizar() {
+  resultado.textContent = atual;
 
-const ext = gl.getExtension("WEBGL_debug_renderer_info");
-
-if(!ext) return "GPU identificada, modelo protegido";
-
-return gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
-|| "Não identificada";
-
-}catch(e){
-return "Não disponível";
-}
+  expressao.textContent =
+    anterior !== null && operacao
+    ? anterior + " " + simbolo(operacao)
+    : "";
 }
 
-async function obterStorage(){
-if(!navigator.storage || !navigator.storage.estimate){
-return "Não disponível";
+function simbolo(op) {
+  return {
+    "+":"+",
+    "-":"−",
+    "*":"×",
+    "/":"÷"
+  }[op];
 }
 
-const info = await navigator.storage.estimate();
+function numero(n) {
+  if (atual.length >= 15 && !novoNumero) return;
 
-const quota = info.quota || 0;
-const usado = info.usage || 0;
-
-return {
-quota: quota,
-usado: usado,
-texto: (quota / 1024**3).toFixed(2) + " GB"
-};
-}
-
-async function detectar(){
-
-const cores = navigator.hardwareConcurrency || null;
-const ram = navigator.deviceMemory || null;
-const gpu = obterGPU();
-const storage = await obterStorage();
-
-const browser = navigator.userAgent.includes("Edg")
-? "Microsoft Edge"
-: navigator.userAgent.includes("Chrome")
-? "Google Chrome"
-: navigator.userAgent.includes("Firefox")
-? "Firefox"
-: "Outro navegador";
-
-dados = {cores,ram,gpu,storage};
-
-document.getElementById("cpu").textContent =
-cores ? cores + " núcleos" : "Não informado";
-
-document.getElementById("ram").textContent =
-ram ? ram + " GB*" : "Indisponível";
-
-document.getElementById("ramdesc").textContent =
-ram ? "Estimativa aproximada do navegador" :
-"Seu navegador não disponibiliza essa informação";
-
-document.getElementById("gpu").textContent = gpu;
-
-document.getElementById("storage").textContent =
-storage.texto || storage;
-
-document.getElementById("browser").textContent = browser;
-
-document.getElementById("platform").textContent =
-navigator.platform || "Não informada";
-
-document.getElementById("network").textContent =
-navigator.connection?.effectiveType || "Não informada";
-
-document.getElementById("screen").textContent =
-screen.width + " × " + screen.height;
-
-document.getElementById("architecture").textContent =
-navigator.userAgentData?.architecture || "Não informada";
-
-document.getElementById("connection").textContent =
-navigator.onLine ? "Conectado" : "Desconectado";
-
-document.getElementById("hcpu").textContent =
-cores ? cores + " núcleos lógicos" : "Não informado";
-
-document.getElementById("hram").textContent =
-ram ? ram + " GB (estimativa)" : "Protegida";
-
-document.getElementById("hgpu").textContent = gpu;
-
-document.getElementById("webgl").textContent =
-gpu === "Não disponível" ? "Indisponível" : "Consultado";
-
-document.getElementById("hstorage").textContent =
-storage.texto || storage;
-
-document.getElementById("memoryDetails").textContent =
-performance.memory
-? "Memória JavaScript utilizada: " +
-(performance.memory.usedJSHeapSize/1024**2).toFixed(1) +
-" MB. Limite do heap: " +
-(performance.memory.jsHeapSizeLimit/1024**2).toFixed(1) + " MB."
-: "O navegador não disponibilizou as métricas detalhadas de memória.";
-
-}
-
-async function testeCPU(){
-
-const button = document.getElementById("testButton");
-const result = document.getElementById("testResult");
-const bar = document.getElementById("progress");
-
-button.disabled = true;
-result.textContent = "Executando cálculos...";
-bar.style.width = "10%";
-
-await new Promise(resolve => setTimeout(resolve,100));
-
-const inicio = performance.now();
-let total = 0;
-
-for(let i=1;i<=500000;i++){
-total += Math.sqrt(i);
-}
-
-const tempo = performance.now()-inicio;
-
-bar.style.width = "100%";
-
-result.textContent =
-"Teste concluído! Tempo: " + tempo.toFixed(2) +
-" ms. Resultado: " + total.toFixed(2) +
-". Este teste mede apenas uma tarefa JavaScript.";
-
-button.disabled = false;
-}
-
-document.querySelectorAll(".menu").forEach(menu=>{
-menu.addEventListener("click",()=>{
-document.querySelectorAll(".menu").forEach(m=>
-m.classList.remove("active"));
-
-menu.classList.add("active");
-
-document.querySelectorAll("main > div[id]").forEach(p=>
-p.classList.add("hidden"));
-
-document.getElementById(menu.dataset.page)
-.classList.remove("hidden");
-});
-});
-
-detectar();
-
-  
-async function iniciarCPU() {
-  const resultado = document.getElementById("resultadoCPU");
-
-  resultado.textContent = "CPU trabalhando...";
-
-  const inicio = performance.now();
-
-  let calculos = 0;
-
-  for (let i = 0; i < 10000000; i++) {
-    calculos += Math.sqrt(i);
+  if (novoNumero || atual === "0") {
+    atual = n;
+    novoNumero = false;
+  } else {
+    atual += n;
   }
 
-  const fim = performance.now();
-
-  resultado.innerHTML = `
-    <h3>CPU funcionando</h3>
-    <p>Processamento concluído!</p>
-    <p>Cálculos: 10.000.000</p>
-    <p>Tempo: ${(fim - inicio).toFixed(2)} ms</p>
-  `;
+  atualizar();
 }
 
+function decimal() {
+  if (novoNumero) {
+    atual = "0.";
+    novoNumero = false;
+  } else if (!atual.includes(".")) {
+    atual += ".";
+  }
+
+  atualizar();
+}
+
+function operador(op) {
+  if (operacao && !novoNumero) calcular();
+
+  anterior = Number(atual);
+  operacao = op;
+  novoNumero = true;
+  atualizar();
+}
+
+function calcular() {
+  if (anterior === null || !operacao || novoNumero) return;
+
+  const a = anterior;
+  const b = Number(atual);
+  let valor;
+
+  if (operacao === "+") valor = a + b;
+  if (operacao === "-") valor = a - b;
+  if (operacao === "*") valor = a * b;
+
+  if (operacao === "/") {
+    if (b === 0) {
+      atual = "Erro: divisão por zero";
+      anterior = null;
+      operacao = null;
+      novoNumero = true;
+      atualizar();
+      status.textContent = "Erro";
+      return;
+    }
+
+    valor = a / b;
+  }
+
+  expressao.textContent =
+    a + " " + simbolo(operacao) + " " + b + " =";
+
+  atual = String(Number(valor.toPrecision(12)));
+  anterior = null;
+  operacao = null;
+  novoNumero = true;
+
+  resultado.textContent = atual;
+  status.textContent = "Cálculo concluído";
+}
+
+function porcentagem() {
+  atual = String(Number(atual) / 100);
+  atualizar();
+}
+
+function apagar() {
+  if (novoNumero) return;
+
+  atual = atual.length > 1
+    ? atual.slice(0, -1)
+    : "0";
+
+  atualizar();
+}
+
+function limpar() {
+  atual = "0";
+  anterior = null;
+  operacao = null;
+  novoNumero = false;
+
+  status.textContent = "Pronto";
+  atualizar();
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key >= "0" && e.key <= "9") numero(e.key);
+  if (e.key === ".") decimal();
+  if (e.key === "Enter" || e.key === "=") calcular();
+  if (e.key === "Escape") limpar();
+  if (e.key === "Backspace") apagar();
+
+  if (["+", "-", "*", "/"].includes(e.key)) {
+    operador(e.key);
+  }
+});
 </script>
 
 </body>
