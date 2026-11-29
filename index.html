@@ -255,6 +255,21 @@ main{padding:20px 15px}
 <button onclick="detectar()">Atualizar hardware</button>
 </div>
 
+
+<div class="card">
+  <h2>CPU — Nexus PC</h2>
+  <p>Processador real do dispositivo</p>
+
+  <button onclick="iniciarCPU()">
+    Executar processador
+  </button>
+
+  <div id="resultadoCPU">
+    CPU aguardando tarefas.
+  </div>
+</div>
+
+  
 <div class="grid">
 
 <div class="card">
@@ -542,6 +557,31 @@ document.getElementById(menu.dataset.page)
 });
 
 detectar();
+
+  
+async function iniciarCPU() {
+  const resultado = document.getElementById("resultadoCPU");
+
+  resultado.textContent = "CPU trabalhando...";
+
+  const inicio = performance.now();
+
+  let calculos = 0;
+
+  for (let i = 0; i < 10000000; i++) {
+    calculos += Math.sqrt(i);
+  }
+
+  const fim = performance.now();
+
+  resultado.innerHTML = `
+    <h3>CPU funcionando</h3>
+    <p>Processamento concluído!</p>
+    <p>Cálculos: 10.000.000</p>
+    <p>Tempo: ${(fim - inicio).toFixed(2)} ms</p>
+  `;
+}
+
 </script>
 
 </body>
